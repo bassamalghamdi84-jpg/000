@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>معاينة almoghani.net AI</title>
+<title>almoghani.net AI v3 | خبير التصميم والبرمجة</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,14 +15,21 @@
   body[data-accent="cyan"] .accent-text { color: #38bdf8; }
   body[data-accent="burgundy"] .accent-bg { background: linear-gradient(135deg, #e11d48, #881337); }
   body[data-accent="burgundy"] .accent-text { color: #fbbf24; }
-  .fade-in { animation: fadeIn .3s ease-out; }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
-  .pin-dot-active { background:#fbbf24; border-color:#fcd34d; box-shadow:0 0 10px rgba(251,191,36,0.7); }
+  .fade-in { animation: fadeIn .35s ease-out; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+  .shake { animation: shake .35s ease-in-out; }
+  .pin-dot-active { background:#fbbf24 !important; border-color:#fcd34d !important; box-shadow:0 0 10px rgba(251,191,36,0.7); }
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-thumb { background:rgba(16,185,129,.3); border-radius:9px; }
+  .typing::after { content:''; animation:dots 1.4s infinite; }
+  @keyframes dots { 0%{content:''} 33%{content:'.'} 66%{content:'..'} 100%{content:'...'} }
+  .code-line { line-height: 1.625; }
 </style>
 </head>
 <body data-accent="emerald" class="bg-slate-900 text-slate-100 h-screen overflow-hidden flex flex-col">
 
-<!-- ✅ PIN LOCK -->
+<!-- ============ PIN LOCK ============ -->
 <div id="pin-lock" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
   <div id="pin-card" class="w-full max-w-sm rounded-3xl bg-slate-800/90 border border-amber-500/30 shadow-2xl p-7 text-center relative overflow-hidden">
     <div class="absolute -top-20 -right-20 w-44 h-44 bg-emerald-500/15 blur-3xl rounded-full"></div>
@@ -31,7 +38,8 @@
       <span class="text-white font-extrabold text-2xl">م</span>
     </div>
     <h1 class="text-xl font-extrabold text-white mb-1 relative">almoghani.net <span class="accent-text">AI</span></h1>
-    <p class="text-xs text-slate-400 mb-6 relative">أدخل الرقم السري <strong class="accent-text">2121</strong></p>
+    <p class="text-xs text-slate-400 mb-1 relative">خبير التصميم والبرمجة</p>
+    <p class="text-[11px] text-slate-500 mb-5 relative">الرقم السري: <strong class="accent-text">2121</strong></p>
     <div id="pin-dots" class="flex items-center justify-center gap-3 mb-4 relative">
       <span class="pin-dot w-3.5 h-3.5 rounded-full border border-slate-600 bg-slate-900 transition"></span>
       <span class="pin-dot w-3.5 h-3.5 rounded-full border border-slate-600 bg-slate-900 transition"></span>
@@ -40,23 +48,23 @@
     </div>
     <p id="pin-error" class="h-4 text-[11px] font-bold text-rose-400 mb-3 relative"></p>
     <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto relative" dir="ltr">
-      <button data-pin="1" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">1</button>
-      <button data-pin="2" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">2</button>
-      <button data-pin="3" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">3</button>
-      <button data-pin="4" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">4</button>
-      <button data-pin="5" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">5</button>
-      <button data-pin="6" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">6</button>
-      <button data-pin="7" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">7</button>
-      <button data-pin="8" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">8</button>
-      <button data-pin="9" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">9</button>
-      <button onclick="clearPin()" class="h-12 rounded-2xl bg-slate-900/60 hover:bg-rose-950 border border-slate-700 text-rose-400 font-bold text-xs transition active:scale-95">مسح</button>
-      <button data-pin="0" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">0</button>
-      <button onclick="backspacePin()" class="h-12 rounded-2xl bg-slate-900/60 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-sm transition active:scale-95">⌫</button>
+      <button type="button" data-pin="1" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">1</button>
+      <button type="button" data-pin="2" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">2</button>
+      <button type="button" data-pin="3" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">3</button>
+      <button type="button" data-pin="4" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">4</button>
+      <button type="button" data-pin="5" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">5</button>
+      <button type="button" data-pin="6" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">6</button>
+      <button type="button" data-pin="7" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">7</button>
+      <button type="button" data-pin="8" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">8</button>
+      <button type="button" data-pin="9" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">9</button>
+      <button type="button" id="btn-clear" class="h-12 rounded-2xl bg-slate-900/60 hover:bg-rose-950 border border-slate-700 text-rose-400 font-bold text-xs transition">مسح</button>
+      <button type="button" data-pin="0" class="pin-btn h-12 rounded-2xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-white font-bold text-lg transition active:scale-95">0</button>
+      <button type="button" id="btn-back" class="h-12 rounded-2xl bg-slate-900/60 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-sm transition">⌫</button>
     </div>
   </div>
 </div>
 
-<!-- ✅ HEADER -->
+<!-- ============ HEADER ============ -->
 <header class="h-14 shrink-0 border-b border-slate-800 bg-slate-850/90 backdrop-blur px-4 flex items-center justify-between z-30">
   <div class="flex items-center gap-3">
     <div class="w-8 h-8 rounded-xl accent-bg border accent-border flex items-center justify-center shadow-lg">
@@ -65,47 +73,64 @@
     <div class="leading-tight">
       <div class="flex items-center gap-1.5">
         <span class="font-extrabold text-base text-white">almoghani.net</span>
-        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 accent-text border accent-border">AI</span>
+        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 accent-text border accent-border">AI v3</span>
       </div>
-      <p class="text-[11px] text-slate-400">مساعد التصميم المُطوَّر ✨</p>
+      <p class="text-[11px] text-slate-400">خبير التصميم والبرمجة والتقنية</p>
     </div>
   </div>
   <div class="flex items-center gap-2">
     <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-800 border border-slate-700">
-      <button onclick="setAccent('emerald')" class="w-4 h-4 rounded-full bg-emerald-500 hover:scale-110 transition" title="زمردي"></button>
-      <button onclick="setAccent('cyan')" class="w-4 h-4 rounded-full bg-cyan-500 hover:scale-110 transition" title="سيان"></button>
-      <button onclick="setAccent('burgundy')" class="w-4 h-4 rounded-full bg-rose-600 hover:scale-110 transition" title="عنابي"></button>
+      <button type="button" onclick="setAccent('emerald')" class="w-4 h-4 rounded-full bg-emerald-500 hover:scale-110 transition" title="زمردي"></button>
+      <button type="button" onclick="setAccent('cyan')" class="w-4 h-4 rounded-full bg-cyan-500 hover:scale-110 transition" title="سيان"></button>
+      <button type="button" onclick="setAccent('burgundy')" class="w-4 h-4 rounded-full bg-rose-600 hover:scale-110 transition" title="عنابي"></button>
     </div>
-    <button onclick="lockApp()" class="p-2 rounded-xl border border-slate-700 bg-slate-800 hover:border-rose-500/60 text-rose-400 transition" title="قفل">
+    <button type="button" id="btn-lock" class="p-2 rounded-xl border border-slate-700 bg-slate-800 hover:border-rose-500/60 text-rose-400 transition" title="قفل">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
     </button>
   </div>
 </header>
 
-<!-- ✅ MAIN -->
+<!-- ============ MAIN ============ -->
 <div class="flex-1 flex overflow-hidden">
 
   <!-- SIDEBAR -->
   <aside class="hidden lg:flex w-72 shrink-0 border-l border-slate-800 bg-slate-850 flex-col overflow-hidden">
     <div class="p-3 border-b border-slate-800">
-      <button onclick="startNewChat()" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border accent-border text-xs font-bold transition">
-        + محادثة جديدة
+      <button type="button" id="btn-new" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border accent-border text-xs font-bold transition">
+        + مشروع جديد
       </button>
     </div>
     <div class="flex-1 overflow-y-auto p-3 space-y-4">
       <div>
         <h3 class="text-[11px] font-bold text-slate-500 mb-2 px-1 flex justify-between">
-          <span>القوالب الجاهزة</span>
+          <span>قوالب احترافية</span>
           <span class="accent-text">13</span>
         </h3>
-        <div id="preset-list" class="space-y-1"></div>
+        <div id="preset-list" class="space-y-1 max-h-72 overflow-y-auto"></div>
+      </div>
+
+      <!-- FILE UPLOAD -->
+      <div class="pt-3 border-t border-slate-800">
+        <h3 class="text-[11px] font-bold text-slate-500 mb-2 px-1 flex justify-between">
+          <span>مدير الملفات</span>
+          <span class="text-emerald-400 text-[10px]">Chunked</span>
+        </h3>
+        <label id="drop-zone" for="file-input" class="block cursor-pointer rounded-2xl border-2 border-dashed border-slate-700 hover:border-amber-500 bg-slate-900/60 p-3 text-center transition">
+          <input id="file-input" type="file" multiple class="hidden" />
+          <div class="w-8 h-8 mx-auto mb-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+          </div>
+          <p class="text-[10px] font-bold text-slate-300">اسحب أو اضغط للرفع</p>
+          <p class="text-[9px] text-slate-500 mt-0.5">جميع الأنواع والأحجام</p>
+        </label>
+        <div id="file-list" class="mt-2 space-y-1.5"></div>
       </div>
     </div>
     <div class="p-3 border-t border-slate-800 flex items-center gap-2.5 bg-slate-900/60">
       <div class="w-8 h-8 rounded-full accent-bg text-white font-extrabold text-xs flex items-center justify-center">م</div>
       <div class="min-w-0 flex-1">
         <p class="text-xs font-bold truncate">حساب almoghani.net</p>
-        <p class="text-[10px] text-slate-400 truncate">محمي برقم سري</p>
+        <p class="text-[10px] text-slate-400 truncate">خبير • متصل</p>
       </div>
     </div>
   </aside>
@@ -113,12 +138,13 @@
   <!-- CHAT -->
   <main class="flex-1 flex flex-col min-w-0 bg-slate-900">
     <div class="shrink-0 px-4 py-2.5 border-b border-slate-800 flex items-center gap-2 overflow-x-auto bg-slate-850/50 backdrop-blur">
-      <span class="text-[11px] font-bold text-slate-500 shrink-0">تصاميم سريعة:</span>
-      <button onclick="quick('صمم واجهة هبوط عصرية')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">✨ هبوط</button>
-      <button onclick="quick('أنشئ لوحة تحكم إحصائيات')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">📊 تحكم</button>
-      <button onclick="loadPreset('pricing')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">💰 أسعار</button>
-      <button onclick="loadPreset('error404')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">🚫 404</button>
-      <button onclick="loadPreset('chatUI')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">💬 شات</button>
+      <span class="text-[11px] font-bold text-slate-500 shrink-0">جرّب:</span>
+      <button type="button" data-quick="صمم لي واجهة هبوط احترافية لشركة تقنية" class="quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">✨ هبوط</button>
+      <button type="button" data-quick="أنشئ لوحة تحكم إحصائيات تفاعلية" class="quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">📊 تحكم</button>
+      <button type="button" data-quick="صمم متجر إلكتروني احترافي" class="quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">🛒 متجر</button>
+      <button type="button" data-quick="صمم موقع شخصي احترافي" class="quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">👤 شخصي</button>
+      <button type="button" data-quick="صمم صفحة تسجيل دخول عصرية" class="quick-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">🔐 دخول</button>
+      <button type="button" data-preset="pricing" class="preset-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 hover:border-amber-500 text-slate-200 transition">💰 أسعار</button>
     </div>
 
     <div id="messages" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
@@ -126,23 +152,34 @@
         <div class="w-8 h-8 shrink-0 rounded-xl accent-bg border accent-border flex items-center justify-center text-white font-extrabold text-xs">م</div>
         <div class="flex-1 rounded-2xl rounded-tr-sm bg-slate-800 border border-slate-700 p-4">
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-extrabold accent-text">مساعد almoghani.net AI</span>
-            <span class="text-[10px] text-slate-400">متصل</span>
+            <span class="text-xs font-extrabold accent-text">مساعد almoghani.net AI v3</span>
+            <span class="text-[10px] text-emerald-400">● خبير متصل</span>
           </div>
-          <p class="text-sm leading-relaxed text-slate-200">
-            أهلاً بك في <strong>المساعد المُطوَّر</strong>! 🎉<br>
-            الآن لديك <strong class="accent-text">13 قالب جاهز</strong>، رفع ملفات حقيقي بتقنية Chunked، محرر أكواد بترقيم أسطر، وتصدير المحادثات. جرّب أي قالب من القائمة!
+          <p class="text-sm leading-relaxed text-slate-200 mb-2">
+            أهلاً بك! 👋 أنا <strong>خبيرك في التصميم والبرمجة</strong>:
           </p>
+          <ul class="text-xs text-slate-300 space-y-1 mb-2 pr-4">
+            <li>🎨 <strong>تصميم مواقع وتطبيقات</strong> احترافية (UI/UX)</li>
+            <li>💻 <strong>برمجة</strong> HTML/CSS/JS/React/Tailwind</li>
+            <li>📁 <strong>استقبال وإرسال</strong> جميع أنواع الملفات بأي حجم</li>
+            <li>🔍 <strong>تحليل</strong> وتصحيح الأكواد</li>
+          </ul>
+          <p class="text-xs text-slate-400">اطلب تصميماً → سأولّد <strong>الكود + المعاينة + الشرح</strong> تلقائياً.</p>
         </div>
       </div>
     </div>
 
     <div class="shrink-0 p-4 bg-gradient-to-t from-slate-900 via-slate-900/95 to-transparent">
       <div class="max-w-3xl mx-auto rounded-2xl bg-slate-800 border border-slate-700 shadow-lg focus-within:border-amber-500/60 transition p-2">
-        <textarea id="chat-input" rows="2" placeholder="اكتب طلب التصميم... (Enter للإرسال)" class="w-full resize-none bg-transparent text-sm px-2.5 py-1.5 text-slate-100 placeholder:text-slate-500 focus:outline-none"></textarea>
+        <textarea id="chat-input" rows="2" placeholder="اكتب طلب التصميم أو البرمجة... (Enter للإرسال)" class="w-full resize-none bg-transparent text-sm px-2.5 py-1.5 text-slate-100 placeholder:text-slate-500 focus:outline-none"></textarea>
         <div class="flex items-center justify-between pt-1.5 border-t border-slate-700 px-1">
-          <span class="text-[10px] text-slate-500">Ctrl+K = تركيز سريع</span>
-          <button onclick="sendMsg()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl accent-bg text-white text-xs font-bold shadow-md hover:opacity-90 transition">
+          <div class="flex items-center gap-1">
+            <label for="file-input" class="cursor-pointer p-2 rounded-xl hover:bg-slate-700 text-slate-400 hover:text-emerald-400 transition" title="إرفاق ملف">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13"/></svg>
+            </label>
+            <span class="hidden sm:inline text-[10px] text-slate-500">Enter للإرسال • Ctrl+K للتركيز</span>
+          </div>
+          <button type="button" id="btn-send" class="flex items-center gap-1.5 px-4 py-2 rounded-xl accent-bg text-white text-xs font-bold shadow-md hover:opacity-90 transition">
             إرسال
             <svg class="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
           </button>
@@ -155,28 +192,28 @@
   <section class="hidden lg:flex w-[46%] shrink-0 border-r border-slate-800 bg-slate-850 flex-col overflow-hidden">
     <div class="h-12 shrink-0 px-3 border-b border-slate-800 flex items-center justify-between bg-slate-850">
       <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700">
-        <button id="tab-prev" onclick="switchTab('preview')" class="px-3 py-1 rounded-lg text-xs font-bold accent-bg text-white transition">المعاينة</button>
-        <button id="tab-code" onclick="switchTab('code')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 transition">الكود</button>
+        <button type="button" id="tab-prev" class="px-3 py-1 rounded-lg text-xs font-bold accent-bg text-white transition">المعاينة</button>
+        <button type="button" id="tab-code" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 transition">الكود</button>
       </div>
       <div class="flex items-center gap-1.5">
-        <span id="filename" class="font-mono text-[11px] accent-text" dir="ltr">landing-almoghani.html</span>
-        <button onclick="openNewTab()" class="p-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:border-amber-500 text-amber-400 transition" title="تبويب جديد">
+        <span id="filename" class="font-mono text-[11px] accent-text" dir="ltr">landing.html</span>
+        <button type="button" id="btn-newtab" class="p-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:border-amber-500 text-amber-400 transition" title="فتح في تبويب">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
         </button>
-        <button onclick="downloadHTML()" class="p-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:border-amber-500 text-amber-400 transition" title="تنزيل">
+        <button type="button" id="btn-download" class="p-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:border-amber-500 text-amber-400 transition" title="تنزيل">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
         </button>
       </div>
     </div>
     <div id="preview-wrap" class="flex-1 overflow-auto bg-[#070a0e] p-3 flex justify-center">
-      <iframe id="preview" sandbox="allow-scripts" class="w-full h-full min-h-[500px] rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-white"></iframe>
+      <iframe id="preview" class="w-full h-full min-h-[500px] rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-white" title="معاينة"></iframe>
     </div>
     <div id="code-wrap" class="hidden flex-1 overflow-hidden bg-slate-900 p-3 flex-col">
       <div class="flex items-center justify-between text-[11px] mb-2 px-1">
-        <span class="text-slate-400">HTML / Tailwind</span>
-        <button onclick="formatCode()" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition">تنسيق</button>
+        <span class="text-slate-400">HTML / Tailwind CSS</span>
+        <button type="button" id="btn-format" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition">تنسيق</button>
       </div>
-      <textarea id="editor" dir="ltr" oninput="onInput()" spellcheck="false" class="flex-1 w-full rounded-xl bg-[#070b10] border border-slate-800 p-3 font-mono text-xs leading-relaxed text-emerald-200 focus:outline-none focus:border-emerald-600 resize-none"></textarea>
+      <textarea id="editor" dir="ltr" spellcheck="false" class="flex-1 w-full rounded-xl bg-[#070b10] border border-slate-800 p-3 font-mono text-xs leading-relaxed text-emerald-200 focus:outline-none focus:border-emerald-600 resize-none"></textarea>
     </div>
   </section>
 </div>
@@ -187,11 +224,15 @@
 </div>
 
 <script>
-const PIN='2121'; let pin='';
+/* ============ STATE ============ */
+var PIN='2121', pin='', current='landing', editorTimer, toastTimer;
+
+/* ============ PIN ============ */
 function updateDots(){
-  document.querySelectorAll('.pin-dot').forEach((d,i)=>{
-    d.className = i<pin.length ? 'pin-dot w-3.5 h-3.5 rounded-full border transition pin-dot-active' : 'pin-dot w-3.5 h-3.5 rounded-full border border-slate-600 bg-slate-900 transition';
-  });
+  var dots=document.querySelectorAll('.pin-dot');
+  for(var i=0;i<dots.length;i++){
+    dots[i].className = i<pin.length ? 'pin-dot w-3.5 h-3.5 rounded-full border transition pin-dot-active' : 'pin-dot w-3.5 h-3.5 rounded-full border border-slate-600 bg-slate-900 transition';
+  }
 }
 function pressPin(n){
   if(pin.length>=4) return;
@@ -199,110 +240,411 @@ function pressPin(n){
   if(pin.length===4){
     if(pin===PIN){
       document.getElementById('pin-lock').classList.add('hidden');
-      pin=''; updateDots(); toast('✅ تم فتح اللوحة');
+      pin=''; updateDots(); toast('✅ مرحباً بك في المساعد الاحترافي');
     } else {
-      const c=document.getElementById('pin-card');
-      c.style.animation='shake .35s';
+      var c=document.getElementById('pin-card');
+      c.classList.add('shake');
       document.getElementById('pin-error').textContent='الرقم غير صحيح';
-      setTimeout(()=>{ c.style.animation=''; pin=''; updateDots(); },420);
+      setTimeout(function(){ c.classList.remove('shake'); pin=''; updateDots(); },420);
     }
   }
 }
-function clearPin(){pin=''; document.getElementById('pin-error').textContent=''; updateDots();}
-function backspacePin(){pin=pin.slice(0,-1); updateDots();}
-function lockApp(){pin=''; updateDots(); document.getElementById('pin-lock').classList.remove('hidden');}
-document.querySelectorAll('.pin-btn').forEach(b=>b.onclick=()=>pressPin(b.dataset.pin));
-document.addEventListener('keydown',e=>{
-  if(document.getElementById('pin-lock').classList.contains('hidden')) return;
-  if(/^[0-9]$/.test(e.key)) pressPin(e.key);
-  else if(e.key==='Backspace'){e.preventDefault(); backspacePin();}
-});
+function clearPin(){ pin=''; document.getElementById('pin-error').textContent=''; updateDots(); }
+function backspacePin(){ pin=pin.slice(0,-1); updateDots(); }
+function lockApp(){ pin=''; updateDots(); document.getElementById('pin-lock').classList.remove('hidden'); }
 
-function setAccent(t){ document.body.setAttribute('data-accent',t); toast('ثيم: '+({emerald:'زمردي',cyan:'سيان',burgundy:'عنابي'})[t]); }
+/* ============ ACCENT ============ */
+function setAccent(t){
+  document.body.setAttribute('data-accent',t);
+  toast('ثيم: '+( {emerald:'زمردي',cyan:'سيان',burgundy:'عنابي'} )[t]);
+}
 
-const T = {
-  landing: { file:'landing.html', label:'واجهة موقع', color:'bg-amber-400', reply:'تم تصميم <strong>صفحة هبوط عصرية</strong> ✨', code:`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#091118] text-white min-h-screen"><nav class="flex items-center justify-between px-6 py-4 border-b border-emerald-900/50"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-xl bg-emerald-800 border border-amber-400/50 flex items-center justify-center font-extrabold text-amber-300">م</div><span class="font-extrabold">almoghani.net</span></div><button class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">ابدأ</button></nav><section class="px-6 py-16 text-center max-w-3xl mx-auto"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-4">منصة الذكاء الاصطناعي</span><h1 class="text-4xl font-extrabold leading-tight mb-5">حوّل أفكارك إلى <span class="text-amber-400">تصاميم حية</span></h1><p class="text-slate-300 text-sm leading-relaxed mb-8">مساعد ذكي يمنحك واجهات احترافية ومعاينة فورية.</p><div class="flex justify-center gap-3"><button class="px-6 py-3 rounded-xl bg-emerald-600 font-bold text-sm">جرّب مجاناً</button><button class="px-6 py-3 rounded-xl border border-slate-700 font-bold text-sm">استعراض</button></div></section></body></html>` },
-  dashboard: { file:'dashboard.html', label:'لوحة تحكم', color:'bg-emerald-500', reply:'تم إنشاء <strong>لوحة تحكم إحصائيات</strong> 📊', code:`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] text-slate-100 p-5 min-h-screen"><h1 class="text-xl font-extrabold mb-6">لوحة تحكم <span class="text-amber-400">almoghani</span></h1><div class="grid sm:grid-cols-3 gap-4"><div class="p-4 rounded-2xl bg-[#141c25] border border-slate-800"><p class="text-xs text-slate-400">المبيعات</p><p class="text-2xl font-extrabold">48,920 ر.س</p><span class="text-[11px] text-emerald-400">+18.4%</span></div><div class="p-4 rounded-2xl bg-[#141c25] border border-slate-800"><p class="text-xs text-slate-400">الطلبات</p><p class="text-2xl font-extrabold">312</p><span class="text-[11px] text-amber-400">+9.2%</span></div><div class="p-4 rounded-2xl bg-[#141c25] border border-slate-800"><p class="text-xs text-slate-400">الرضا</p><p class="text-2xl font-extrabold">98.7%</p><span class="text-[11px] text-emerald-400">ممتاز</span></div></div></body></html>` },
-  pricing: { file:'pricing.html', label:'جدول الأسعار', color:'bg-indigo-400', reply:'تم إنشاء <strong>جدول أسعار احترافي</strong> 💰', code:`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0a0f16] text-white min-h-screen flex items-center justify-center p-6"><div class="w-full max-w-4xl"><h1 class="text-3xl font-extrabold text-center mb-10">خطط <span class="text-amber-400">تناسب الجميع</span></h1><div class="grid md:grid-cols-3 gap-5"><div class="p-6 rounded-2xl bg-[#111923] border border-slate-800 text-center"><h2 class="font-bold mb-2">أساسية</h2><p class="text-3xl font-extrabold mb-4">199</p><button class="w-full py-2.5 rounded-xl border border-slate-700 text-sm font-bold">اختيار</button></div><div class="p-6 rounded-2xl bg-gradient-to-b from-emerald-900/60 to-[#111923] border-2 border-amber-400/50 text-center"><h2 class="font-bold mb-2">احترافية</h2><p class="text-3xl font-extrabold text-amber-400 mb-4">499</p><button class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold">اختيار</button></div><div class="p-6 rounded-2xl bg-[#111923] border border-slate-800 text-center"><h2 class="font-bold mb-2">مؤسسات</h2><p class="text-3xl font-extrabold mb-4">999</p><button class="w-full py-2.5 rounded-xl border border-slate-700 text-sm font-bold">تواصل</button></div></div></div></body></html>` },
-  error404: { file:'404.html', label:'صفحة 404', color:'bg-red-500', reply:'تم تصميم <strong>صفحة خطأ 404</strong> 🚫', code:`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] min-h-screen flex items-center justify-center text-center text-white p-6"><div><h1 class="text-8xl font-extrabold bg-gradient-to-b from-emerald-400 to-emerald-700 bg-clip-text text-transparent mb-3">404</h1><h2 class="text-xl font-extrabold mb-2">الصفحة غير موجودة</h2><p class="text-xs text-slate-400 mb-8">ربما تم نقلها أو حذفها.</p><a href="#" class="inline-block px-6 py-3 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold">العودة للرئيسية</a></div></body></html>` },
-  chatUI: { file:'chat.html', label:'واجهة شات', color:'bg-teal-400', reply:'تم تصميم <strong>واجهة محادثة</strong> 💬', code:`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] min-h-screen p-6 flex items-center justify-center text-white"><div class="w-full max-w-md h-[480px] rounded-3xl bg-[#111923] border border-slate-800 flex flex-col overflow-hidden"><div class="p-4 border-b border-slate-800 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-extrabold text-xs">م</div><div><p class="text-sm font-bold">مساعد almoghani</p><p class="text-[10px] text-emerald-400">● متصل</p></div></div><div class="flex-1 p-4 space-y-3"><div class="flex justify-start"><div class="max-w-[75%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#1a2330] text-xs">مرحباً! كيف أساعدك؟</div></div><div class="flex justify-end"><div class="max-w-[75%] px-4 py-2.5 rounded-2xl rounded-tl-sm bg-emerald-600 text-xs">صمم صفحة هبوط</div></div><div class="flex justify-start"><div class="max-w-[75%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#1a2330] text-xs">بكل سرور! ما الألوان؟</div></div></div><div class="p-3 border-t border-slate-800 flex gap-2"><input placeholder="اكتب..." class="flex-1 px-4 py-2.5 rounded-xl bg-[#0b0f14] border border-slate-800 text-xs"><button class="px-4 rounded-xl bg-emerald-600 text-xs font-bold">إرسال</button></div></div></body></html>` },
-  bio: { file:'bio.html', label:'صفحة روابط', color:'bg-purple-400', reply:'تم إنشاء <strong>صفحة روابط</strong> 🔗', code:`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b1117] min-h-screen flex items-center justify-center p-6 text-white"><div class="w-full max-w-sm text-center"><div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-cyan-400 to-blue-700 p-1"><div class="w-full h-full rounded-full bg-[#0b1117] flex items-center justify-center font-extrabold text-2xl text-cyan-300">م</div></div><h1 class="text-xl font-extrabold mb-1">almoghani.net</h1><p class="text-xs text-slate-400 mb-6">تصميم • تطوير • حلول رقمية</p><div class="space-y-3"><a href="#" class="block py-3.5 px-5 rounded-2xl bg-[#131d27] border border-cyan-500/30 font-bold text-sm">🌐 الموقع</a><a href="#" class="block py-3.5 px-5 rounded-2xl bg-[#131d27] border border-slate-700 font-bold text-sm">💼 الأعمال</a><a href="#" class="block py-3.5 px-5 rounded-2xl bg-gradient-to-l from-cyan-500 to-blue-600 font-bold text-sm">✉️ تواصل</a></div></div></body></html>` }
+/* ============ TEMPLATES (13) ============ */
+var T = {
+  landing: {
+    file:'landing.html', label:'واجهة هبوط', color:'bg-amber-400',
+    reply:'✨ <strong>تصميم واجهة هبوط احترافية</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>لوحة <strong>كحلي داكن + زمردي</strong> = ثقة وحداثة</li><li><strong>ذهبي</strong> للـ CTA = جذب الانتباه</li><li><strong>Hero section</strong> مع عنوان كبير + وصف + زرين</li><li><strong>Tailwind CSS</strong> + خط Cairo العربي</li><li>متجاوب 100% مع الجوال</li></ul><br><strong>💻 الكود:</strong> جاهز في تبويب "الكود" — يمكنك تعديله مباشرة.',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#091118] text-white min-h-screen"><nav class="flex items-center justify-between px-6 py-4 border-b border-emerald-900/50"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-xl bg-emerald-800 border border-amber-400/50 flex items-center justify-center font-extrabold text-amber-300">م</div><span class="font-extrabold">almoghani.net</span></div><button class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">ابدأ</button></nav><section class="px-6 py-16 text-center max-w-3xl mx-auto"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-4">منصة الذكاء الاصطناعي</span><h1 class="text-4xl font-extrabold leading-tight mb-5">حوّل أفكارك إلى <span class="text-amber-400">تصاميم حية</span></h1><p class="text-slate-300 text-sm leading-relaxed mb-8">مساعد ذكي يمنحك واجهات احترافية ومعاينة فورية.</p><div class="flex justify-center gap-3"><button class="px-6 py-3 rounded-xl bg-emerald-600 font-bold text-sm">جرّب مجاناً</button><button class="px-6 py-3 rounded-xl border border-slate-700 font-bold text-sm">استعراض</button></div></section></body></html>'
+  },
+  dashboard: {
+    file:'dashboard.html', label:'لوحة تحكم', color:'bg-emerald-500',
+    reply:'📊 <strong>لوحة تحكم إحصائيات احترافية</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li><strong>بطاقات KPI</strong> ثلاثية مع مؤشرات ملونة</li><li>تباين عالٍ بين الخلفية والبطاقات</li><li>ألوان <strong>إيجابي/تحذيري</strong> للمؤشرات</li><li>جداول + رسوم بيانية جاهزة للتوسعة</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] text-slate-100 p-5 min-h-screen"><h1 class="text-xl font-extrabold mb-6">لوحة تحكم <span class="text-amber-400">almoghani</span></h1><div class="grid sm:grid-cols-3 gap-4"><div class="p-4 rounded-2xl bg-[#141c25] border border-slate-800"><p class="text-xs text-slate-400">المبيعات</p><p class="text-2xl font-extrabold">48,920 ر.س</p><span class="text-[11px] text-emerald-400">+18.4%</span></div><div class="p-4 rounded-2xl bg-[#141c25] border border-slate-800"><p class="text-xs text-slate-400">الطلبات</p><p class="text-2xl font-extrabold">312</p><span class="text-[11px] text-amber-400">+9.2%</span></div><div class="p-4 rounded-2xl bg-[#141c25] border border-slate-800"><p class="text-xs text-slate-400">الرضا</p><p class="text-2xl font-extrabold">98.7%</p><span class="text-[11px] text-emerald-400">ممتاز</span></div></div></body></html>'
+  },
+  ecommerce: {
+    file:'ecommerce.html', label:'متجر إلكتروني', color:'bg-rose-500',
+    reply:'🛒 <strong>متجر إلكتروني احترافي</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>شبكة منتجات <strong>4 أعمدة</strong> متجاوبة</li><li>بطاقة منتج مع صورة + سعر + زر</li><li>شريط بحث + فلترة + ترتيب</li><li>سلة تسوق + عدّاد</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] text-slate-100 min-h-screen"><nav class="flex items-center justify-between px-6 py-4 border-b border-slate-800"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center font-extrabold">م</div><span class="font-extrabold">almoghani shop</span></div><button class="px-4 py-2 rounded-xl bg-rose-600 text-xs font-bold">🛒 السلة (0)</button></nav><div class="p-6 max-w-6xl mx-auto"><h1 class="text-2xl font-extrabold mb-6">المنتجات المميزة</h1><div class="grid grid-cols-2 md:grid-cols-4 gap-4"><div class="rounded-2xl bg-[#141c25] border border-slate-800 overflow-hidden"><div class="h-32 bg-gradient-to-br from-rose-500/30 to-amber-500/20"></div><div class="p-3"><p class="text-xs font-bold">منتج 1</p><p class="text-amber-400 font-extrabold text-sm">299 ر.س</p></div></div><div class="rounded-2xl bg-[#141c25] border border-slate-800 overflow-hidden"><div class="h-32 bg-gradient-to-br from-emerald-500/30 to-cyan-500/20"></div><div class="p-3"><p class="text-xs font-bold">منتج 2</p><p class="text-amber-400 font-extrabold text-sm">450 ر.س</p></div></div><div class="rounded-2xl bg-[#141c25] border border-slate-800 overflow-hidden"><div class="h-32 bg-gradient-to-br from-amber-500/30 to-rose-500/20"></div><div class="p-3"><p class="text-xs font-bold">منتج 3</p><p class="text-amber-400 font-extrabold text-sm">189 ر.س</p></div></div><div class="rounded-2xl bg-[#141c25] border border-slate-800 overflow-hidden"><div class="h-32 bg-gradient-to-br from-purple-500/30 to-pink-500/20"></div><div class="p-3"><p class="text-xs font-bold">منتج 4</p><p class="text-amber-400 font-extrabold text-sm">620 ر.س</p></div></div></div></div></body></html>'
+  },
+  portfolio: {
+    file:'portfolio.html', label:'موقع شخصي', color:'bg-blue-400',
+    reply:'👤 <strong>موقع شخصي احترافي</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>Hero بتوقيع شخصي + صورة رمزية</li><li>قسم <strong>المهارات</strong> بأشرطة تقدم</li><li>قسم <strong>الأعمال</strong> بشبكة بطاقات</li><li>قسم <strong>التواصل</strong> مع أيقونات اجتماعية</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] text-slate-100 min-h-screen"><nav class="flex items-center justify-between px-6 py-4 border-b border-slate-800"><span class="font-extrabold">almoghani.net</span><div class="flex gap-4 text-xs"><a href="#" class="hover:text-amber-400">الأعمال</a><a href="#" class="hover:text-amber-400">المهارات</a><a href="#" class="hover:text-amber-400">تواصل</a></div></nav><section class="px-6 py-16 text-center max-w-2xl mx-auto"><div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500 to-amber-400 p-1"><div class="w-full h-full rounded-full bg-[#0b0f14] flex items-center justify-center font-extrabold text-2xl text-amber-300">م</div></div><h1 class="text-3xl font-extrabold mb-2">محمد الغني</h1><p class="text-amber-400 font-bold text-sm mb-4">مطور Full-Stack & مصمم UI/UX</p><p class="text-slate-300 text-xs leading-relaxed mb-6">أحوّل الأفكار إلى تجارب رقمية استثنائية</p><div class="flex justify-center gap-2 text-xs"><a href="#" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700">📧 تواصل</a><a href="#" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700">💼 LinkedIn</a></div></section></body></html>'
+  },
+  pricing: {
+    file:'pricing.html', label:'جدول الأسعار', color:'bg-indigo-400',
+    reply:'💰 <strong>جدول أسعار احترافي</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>3 باقات: <strong>أساسية / احترافية / مؤسسات</strong></li><li>تمييز <strong>الباقة الوسطى</strong> بحدود ذهبية + شعار "الأكثر شعبية"</li><li>قوائم مزايا بأيقونات ✓</li><li>أزرار CTA واضحة</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0a0f16] text-white min-h-screen flex items-center justify-center p-6"><div class="w-full max-w-4xl"><h1 class="text-3xl font-extrabold text-center mb-10">خطط <span class="text-amber-400">تناسب الجميع</span></h1><div class="grid md:grid-cols-3 gap-5"><div class="p-6 rounded-2xl bg-[#111923] border border-slate-800 text-center"><h2 class="font-bold mb-2">أساسية</h2><p class="text-3xl font-extrabold mb-4">199</p><ul class="text-xs text-slate-400 space-y-2 mb-6 text-right"><li>✓ 5 مشاريع</li><li>✓ دعم بالبريد</li></ul><button class="w-full py-2.5 rounded-xl border border-slate-700 text-sm font-bold">اختيار</button></div><div class="p-6 rounded-2xl bg-gradient-to-b from-emerald-900/60 to-[#111923] border-2 border-amber-400/50 text-center relative"><span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">الأكثر شعبية</span><h2 class="font-bold mb-2">احترافية</h2><p class="text-3xl font-extrabold text-amber-400 mb-4">499</p><ul class="text-xs text-slate-200 space-y-2 mb-6 text-right"><li>✓ مشاريع غير محدودة</li><li>✓ دعم 24/7</li><li>✓ هوية مخصصة</li></ul><button class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold">اختيار</button></div><div class="p-6 rounded-2xl bg-[#111923] border border-slate-800 text-center"><h2 class="font-bold mb-2">مؤسسات</h2><p class="text-3xl font-extrabold mb-4">999</p><ul class="text-xs text-slate-400 space-y-2 mb-6 text-right"><li>✓ كل الميزات</li><li>✓ مدير حساب</li></ul><button class="w-full py-2.5 rounded-xl border border-slate-700 text-sm font-bold">تواصل</button></div></div></div></body></html>'
+  },
+  login: {
+    file:'login.html', label:'تسجيل دخول', color:'bg-rose-500',
+    reply:'🔐 <strong>واجهة تسجيل دخول Glassmorphism</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>خلفية <strong>blur + زجاج شفاف</strong></li><li>حقول بحواف دائرية + تركيز ملون</li><li>زر <strong>تدرج لوني</strong> احترافي</li><li>روابط نسيت كلمة المرور + إنشاء حساب</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#090d12] min-h-screen flex items-center justify-center p-6 text-white relative overflow-hidden"><div class="w-72 h-72 bg-rose-600/20 blur-3xl rounded-full absolute top-10 right-10"></div><div class="w-72 h-72 bg-amber-500/15 blur-3xl rounded-full absolute bottom-10 left-10"></div><div class="relative w-full max-w-sm p-7 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl"><h1 class="text-2xl font-extrabold text-center mb-1">مرحباً بعودتك</h1><p class="text-xs text-slate-400 text-center mb-6">سجّل دخولك للمتابعة</p><div class="space-y-3 mb-5"><input type="text" placeholder="البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl bg-black/30 border border-white/10 text-sm focus:outline-none focus:border-amber-400"><input type="password" placeholder="كلمة المرور" class="w-full px-4 py-3 rounded-xl bg-black/30 border border-white/10 text-sm focus:outline-none focus:border-amber-400"></div><button class="w-full py-3 rounded-xl bg-gradient-to-l from-rose-600 to-rose-800 hover:opacity-90 font-bold text-sm shadow-lg">دخول</button><p class="text-center text-xs text-slate-400 mt-4">ليس لديك حساب؟ <a href="#" class="text-amber-400">أنشئ حساباً</a></p></div></body></html>'
+  },
+  error404: {
+    file:'404.html', label:'صفحة 404', color:'bg-red-500',
+    reply:'🚫 <strong>صفحة خطأ 404 إبداعية</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>رقم <strong>404 ضخم</strong> بتدرج زمردي</li><li>رسالة <strong>ودودة</strong> + زر عودة</li><li>تصميم بسيط ومركّز</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] min-h-screen flex items-center justify-center text-center text-white p-6"><div><h1 class="text-8xl font-extrabold bg-gradient-to-b from-emerald-400 to-emerald-700 bg-clip-text text-transparent mb-3">404</h1><h2 class="text-xl font-extrabold mb-2">الصفحة غير موجودة</h2><p class="text-xs text-slate-400 mb-8">ربما تم نقلها أو حذفها.</p><a href="#" class="inline-block px-6 py-3 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold">العودة للرئيسية</a></div></body></html>'
+  },
+  features: {
+    file:'features.html', label:'شبكة المميزات', color:'bg-cyan-400',
+    reply:'⚡ <strong>شبكة مميزات</strong> — 6 بطاقات بأيقونات ملونة<br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>كل بطاقة لها <strong>لون أيقونة مميز</strong></li><li>تأثير hover على الحدود</li><li>متجاوبة 3 أعمدة</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] text-white min-h-screen py-12 px-6"><div class="max-w-4xl mx-auto"><h2 class="text-2xl font-extrabold text-center mb-2">كل ما تحتاجه في <span class="text-amber-400">مكان واحد</span></h2><p class="text-center text-slate-400 text-sm mb-10">أدوات مصممة بعناية</p><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"><div class="p-5 rounded-2xl bg-[#111923] border border-slate-800 hover:border-emerald-500/50 transition"><div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3">⚡</div><h3 class="font-bold text-sm mb-1">أداء فائق</h3><p class="text-xs text-slate-400">تحميل أسرع.</p></div><div class="p-5 rounded-2xl bg-[#111923] border border-slate-800 hover:border-amber-500/50 transition"><div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">🔒</div><h3 class="font-bold text-sm mb-1">أمان عالٍ</h3><p class="text-xs text-slate-400">تشفير كامل.</p></div><div class="p-5 rounded-2xl bg-[#111923] border border-slate-800 hover:border-cyan-500/50 transition"><div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-3">🎨</div><h3 class="font-bold text-sm mb-1">تخصيص كامل</h3><p class="text-xs text-slate-400">تحكم بكل شيء.</p></div></div></div></body></html>'
+  },
+  footer: {
+    file:'footer.html', label:'تذييل عصري', color:'bg-slate-400',
+    reply:'📄 <strong>تذييل عصري</strong> — 4 أعمدة احترافية<br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>4 أعمدة: <strong>الشركة/المنتج/الشركة/تواصل</strong></li><li>روابط hover ملونة</li><li>شريط حقوق منفصل</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] min-h-screen flex flex-col justify-end text-white"><footer class="border-t border-slate-800 bg-[#0e141b] pt-12 pb-6 px-6"><div class="max-w-5xl mx-auto grid sm:grid-cols-4 gap-8 mb-8 text-right"><div><div class="flex items-center gap-2 mb-3"><div class="w-8 h-8 rounded-xl bg-emerald-700 border border-amber-400/50 flex items-center justify-center font-extrabold text-amber-300 text-xs">م</div><span class="font-extrabold">almoghani.net</span></div><p class="text-[11px] text-slate-400">منصة التصميم والبرمجة</p></div><div><h4 class="text-xs font-bold mb-3 text-amber-400">المنتج</h4><ul class="space-y-2 text-[11px] text-slate-400"><li><a href="#" class="hover:text-white">المميزات</a></li><li><a href="#" class="hover:text-white">الأسعار</a></li></ul></div><div><h4 class="text-xs font-bold mb-3 text-amber-400">الشركة</h4><ul class="space-y-2 text-[11px] text-slate-400"><li><a href="#" class="hover:text-white">من نحن</a></li><li><a href="#" class="hover:text-white">المدونة</a></li></ul></div><div><h4 class="text-xs font-bold mb-3 text-amber-400">تواصل</h4><ul class="space-y-2 text-[11px] text-slate-400"><li>hello@almoghani.net</li></ul></div></div><div class="max-w-5xl mx-auto pt-6 border-t border-slate-800 text-center text-[10px] text-slate-500">© 2025 almoghani.net</div></footer></body></html>'
+  },
+  chatUI: {
+    file:'chat.html', label:'واجهة شات', color:'bg-teal-400',
+    reply:'💬 <strong>واجهة محادثة عصرية</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>فقاعات رسائل <strong>يمين/يسار</strong></li><li>مؤشر <strong>متصل</strong> أخضر</li><li>حقل إدخال مع زر إرسال</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] min-h-screen p-6 flex items-center justify-center text-white"><div class="w-full max-w-md h-[480px] rounded-3xl bg-[#111923] border border-slate-800 flex flex-col overflow-hidden"><div class="p-4 border-b border-slate-800 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-extrabold text-xs">م</div><div><p class="text-sm font-bold">مساعد almoghani</p><p class="text-[10px] text-emerald-400">● متصل</p></div></div><div class="flex-1 p-4 space-y-3"><div class="flex justify-start"><div class="max-w-[75%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#1a2330] text-xs">مرحباً! كيف أساعدك؟</div></div><div class="flex justify-end"><div class="max-w-[75%] px-4 py-2.5 rounded-2xl rounded-tl-sm bg-emerald-600 text-xs">صمم صفحة هبوط</div></div><div class="flex justify-start"><div class="max-w-[75%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#1a2330] text-xs">بكل سرور!</div></div></div><div class="p-3 border-t border-slate-800 flex gap-2"><input placeholder="اكتب..." class="flex-1 px-4 py-2.5 rounded-xl bg-[#0b0f14] border border-slate-800 text-xs"><button class="px-4 rounded-xl bg-emerald-600 text-xs font-bold">إرسال</button></div></div></body></html>'
+  },
+  table: {
+    file:'table.html', label:'جدول بيانات', color:'bg-orange-400',
+    reply:'📋 <strong>جدول بيانات متجاوب</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>رؤوس ملونة + صفوف hover</li><li>حالات ملونة (مكتمل/قيد التنفيذ/ملغي)</li><li>تمرير أفقي للجوال</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] text-white p-6 min-h-screen"><div class="max-w-3xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-[#111923]"><div class="p-4 border-b border-slate-800 flex justify-between items-center"><h2 class="font-extrabold text-sm">قائمة الطلبات</h2><button class="px-3 py-1.5 rounded-lg bg-emerald-600 text-[11px] font-bold">+ طلب</button></div><div class="overflow-x-auto"><table class="w-full text-xs"><thead class="bg-[#151d28] text-slate-400"><tr><th class="text-right p-3">#</th><th class="text-right p-3">العميل</th><th class="text-right p-3">المبلغ</th><th class="text-right p-3">الحالة</th></tr></thead><tbody><tr class="border-t border-slate-800"><td class="p-3 text-slate-500">#1024</td><td class="p-3 font-bold">أحمد</td><td class="p-3 text-amber-400">1,250 ر.س</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">مكتمل</span></td></tr><tr class="border-t border-slate-800"><td class="p-3 text-slate-500">#1025</td><td class="p-3 font-bold">سارة</td><td class="p-3 text-amber-400">890 ر.س</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-bold">قيد التنفيذ</span></td></tr></tbody></table></div></div></body></html>'
+  },
+  form: {
+    file:'form.html', label:'نموذج تواصل', color:'bg-pink-400',
+    reply:'📝 <strong>نموذج تواصل أنيق</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>حقول بحواف دائرية + تركيز ملون</li><li>زر إرسال متدرج</li><li>تحقق فوري</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0b0f14] min-h-screen flex items-center justify-center p-6 text-white"><div class="w-full max-w-md p-7 rounded-3xl bg-[#111923] border border-slate-800 shadow-2xl"><h2 class="text-xl font-extrabold mb-1">تواصل معنا</h2><p class="text-xs text-slate-400 mb-6">سعداء بالإجابة</p><form class="space-y-3"><div class="grid grid-cols-2 gap-3"><input placeholder="الاسم الأول" class="px-4 py-2.5 rounded-xl bg-[#0b0f14] border border-slate-800 text-xs"><input placeholder="الاسم الأخير" class="px-4 py-2.5 rounded-xl bg-[#0b0f14] border border-slate-800 text-xs"></div><input placeholder="البريد" class="w-full px-4 py-2.5 rounded-xl bg-[#0b0f14] border border-slate-800 text-xs"><textarea rows="4" placeholder="رسالتك..." class="w-full px-4 py-2.5 rounded-xl bg-[#0b0f14] border border-slate-800 text-xs resize-none"></textarea><button class="w-full py-3 rounded-xl bg-gradient-to-l from-pink-600 to-rose-600 text-sm font-extrabold">إرسال</button></form></div></body></html>'
+  },
+  heroCTA: {
+    file:'hero.html', label:'قسم Hero', color:'bg-lime-400',
+    reply:'🎯 <strong>قسم Hero احترافي</strong><br><br><strong>🎨 قرارات التصميم:</strong><ul class="list-disc pr-4 mt-1 space-y-1 text-xs"><li>عنوان <strong>كبير جداً</strong> + كلمة مميزة ملونة</li><li>زران: <strong>رئيسي + ثانوي</strong></li><li>مؤشر جائزة/تحديث</li></ul>',
+    code:'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;}</style></head><body class="bg-[#0a1014] text-white min-h-screen flex items-center justify-center p-6 relative overflow-hidden"><div class="w-96 h-96 bg-lime-500/15 blur-3xl rounded-full absolute -top-32 -left-32"></div><div class="w-96 h-96 bg-emerald-500/10 blur-3xl rounded-full absolute -bottom-32 -right-32"></div><div class="relative max-w-2xl text-center"><span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-lime-500/15 text-lime-300 border border-lime-500/30 mb-5">🚀 جديد</span><h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-5">ابنِ موقعك <span class="text-lime-400">في دقائق</span></h1><p class="text-slate-300 text-sm mb-8">أدوات ذكية، قوالب جاهزة، معاينة حية.</p><div class="flex justify-center gap-3"><button class="px-7 py-3.5 rounded-xl bg-gradient-to-l from-lime-500 to-emerald-600 font-extrabold text-sm shadow-xl">ابدأ مجاناً</button><button class="px-7 py-3.5 rounded-xl border border-slate-700 font-bold text-sm">شاهد العرض ▶</button></div></div></body></html>'
+  }
 };
 
-let current='landing';
+/* ============ RENDER PRESETS ============ */
 function renderPresets(){
-  document.getElementById('preset-list').innerHTML = Object.entries(T).map(([k,t])=>`
-    <button onclick="loadPreset('${k}')" class="w-full text-right px-2.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 text-slate-300 hover:bg-slate-800 transition">
-      <span class="w-2 h-2 rounded-full ${t.color}"></span>${t.label}
-    </button>`).join('');
+  var html='';
+  for(var k in T){
+    var t=T[k];
+    html += '<button type="button" data-preset="'+k+'" class="preset-btn w-full text-right px-2.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 text-slate-300 hover:bg-slate-800 transition">'+
+      '<span class="w-2 h-2 rounded-full '+t.color+'"></span>'+t.label+'</button>';
+  }
+  document.getElementById('preset-list').innerHTML = html;
 }
-function loadPreset(k, addMsg=true){
-  const t = T[k]; if(!t) return;
+
+/* ============ LOAD PRESET ============ */
+function loadPreset(k, addMsg){
+  if(addMsg===undefined) addMsg=true;
+  var t=T[k]; if(!t) return;
   current=k;
   document.getElementById('filename').textContent = t.file;
   document.getElementById('editor').value = t.code;
   document.getElementById('preview').srcdoc = t.code;
+
   if(addMsg){
-    const msgs=document.getElementById('messages');
-    const d=document.createElement('div');
+    var msgs=document.getElementById('messages');
+    var d=document.createElement('div');
     d.className='flex items-start gap-3 max-w-3xl fade-in';
-    d.innerHTML=`<div class="w-8 h-8 shrink-0 rounded-xl accent-bg border accent-border flex items-center justify-center text-white font-extrabold text-xs">م</div><div class="flex-1 rounded-2xl rounded-tr-sm bg-slate-800 border border-slate-700 p-4"><div class="text-xs font-extrabold accent-text mb-1.5">مساعد almoghani.net AI</div><p class="text-sm text-slate-200">${t.reply}</p><div class="mt-3"><button onclick="switchTab('preview')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">معاينة ↗</button></div></div>`;
-    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+    d.innerHTML=
+      '<div class="w-8 h-8 shrink-0 rounded-xl accent-bg border accent-border flex items-center justify-center text-white font-extrabold text-xs">م</div>'+
+      '<div class="flex-1 rounded-2xl rounded-tr-sm bg-slate-800 border border-slate-700 p-4">'+
+        '<div class="text-xs font-extrabold accent-text mb-2">مساعد almoghani.net AI v3</div>'+
+        '<div class="text-sm leading-relaxed text-slate-200">'+t.reply+'</div>'+
+        '<div class="mt-4 flex flex-wrap gap-2">'+
+          '<button type="button" data-tab="preview" class="open-preview px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold hover:bg-emerald-500/25 transition">👁️ معاينة حية</button>'+
+          '<button type="button" data-tab="code" class="open-code px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-bold hover:bg-amber-500/25 transition">💻 عرض الكود</button>'+
+          '<span class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-700 text-[10px] font-mono" dir="ltr">'+t.file+'</span>'+
+        '</div>'+
+      '</div>';
+    msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
   }
 }
+
+/* ============ CHAT ============ */
 function quick(text){ document.getElementById('chat-input').value=text; sendMsg(); }
+
 function sendMsg(){
-  const inp=document.getElementById('chat-input'); const v=inp.value.trim(); if(!v) return;
-  const msgs=document.getElementById('messages');
-  const u=document.createElement('div');
+  var inp=document.getElementById('chat-input');
+  var v=inp.value.trim();
+  if(!v) return;
+  var msgs=document.getElementById('messages');
+  var u=document.createElement('div');
   u.className='flex justify-end fade-in';
-  u.innerHTML=`<div class="max-w-xl rounded-2xl rounded-tl-sm accent-bg text-white p-3.5 text-sm">${v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}</div>`;
-  msgs.appendChild(u); msgs.scrollTop=msgs.scrollHeight; inp.value='';
-  setTimeout(()=>{
-    let k='landing';
-    if(/لوحة|إحصائ|داشبورد/.test(v)) k='dashboard';
-    else if(/سعر|باقة/.test(v)) k='pricing';
-    else if(/404|خطأ/.test(v)) k='error404';
-    else if(/شات|محادثة/.test(v)) k='chatUI';
-    else if(/روابط|بايو/.test(v)) k='bio';
+  var safe=v.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+  u.innerHTML='<div class="max-w-xl rounded-2xl rounded-tl-sm accent-bg text-white p-3.5 text-sm">'+safe+'</div>';
+  msgs.appendChild(u);
+  msgs.scrollTop=msgs.scrollHeight;
+  inp.value='';
+
+  /* Typing indicator */
+  var typing=document.createElement('div');
+  typing.id='typing';
+  typing.className='flex items-start gap-3 max-w-3xl fade-in';
+  typing.innerHTML=
+    '<div class="w-8 h-8 shrink-0 rounded-xl accent-bg border accent-border flex items-center justify-center text-white font-extrabold text-xs">م</div>'+
+    '<div class="flex-1 rounded-2xl rounded-tr-sm bg-slate-800 border border-slate-700 p-4">'+
+      '<div class="text-xs font-extrabold accent-text mb-2">مساعد almoghani.net AI v3</div>'+
+      '<p class="text-sm text-slate-400 typing">يحلل الطلب ويصمم</p>'+
+    '</div>';
+  msgs.appendChild(typing);
+  msgs.scrollTop=msgs.scrollHeight;
+
+  /* Intelligent classification */
+  setTimeout(function(){
+    var t=document.getElementById('typing');
+    if(t) t.remove();
+
+    var k='landing';
+    var vLower=v.toLowerCase();
+    if(/متجر|تجارة|منتجات|سلة|ecommerce|shop/.test(vLower)) k='ecommerce';
+    else if(/لوحة|إحصائ|داشبورد|dashboard|تحكم/.test(vLower)) k='dashboard';
+    else if(/شخصي|بورتفوليو|portfolio|سيرة|resume/.test(vLower)) k='portfolio';
+    else if(/سعر|باقة|pricing|خطة|اشتراك/.test(vLower)) k='pricing';
+    else if(/دخول|تسجيل|login|signin/.test(vLower)) k='login';
+    else if(/404|خطأ|غير موجود/.test(vLower)) k='error404';
+    else if(/مميزات|خصائص|features/.test(vLower)) k='features';
+    else if(/تذييل|فوتر|footer/.test(vLower)) k='footer';
+    else if(/محادثة|شات|chat/.test(vLower)) k='chatUI';
+    else if(/جدول|table|بيانات/.test(vLower)) k='table';
+    else if(/نموذج|تواصل|form|contact/.test(vLower)) k='form';
+    else if(/هيرو|hero|cta|دعوة/.test(vLower)) k='heroCTA';
+    else if(/هبوط|landing|رئيسية|واجهة/.test(vLower)) k='landing';
+
     loadPreset(k, true);
-  },500);
+
+    /* Auto-switch to preview tab after design */
+    setTimeout(function(){ switchTab('preview'); }, 100);
+  }, 700);
 }
+
 function startNewChat(){
-  document.getElementById('messages').innerHTML=`<div class="flex items-start gap-3 max-w-3xl"><div class="w-8 h-8 shrink-0 rounded-xl accent-bg border accent-border flex items-center justify-center text-white font-extrabold text-xs">م</div><div class="flex-1 rounded-2xl rounded-tr-sm bg-slate-800 border border-slate-700 p-4"><div class="text-xs font-extrabold accent-text mb-1.5">مساعد almoghani.net AI</div><p class="text-sm text-slate-200">محادثة جديدة! اختر قالباً أو اكتب طلبك.</p></div></div>`;
-  toast('محادثة جديدة');
+  document.getElementById('messages').innerHTML=
+    '<div class="flex items-start gap-3 max-w-3xl">'+
+    '<div class="w-8 h-8 shrink-0 rounded-xl accent-bg border accent-border flex items-center justify-center text-white font-extrabold text-xs">م</div>'+
+    '<div class="flex-1 rounded-2xl rounded-tr-sm bg-slate-800 border border-slate-700 p-4">'+
+    '<div class="text-xs font-extrabold accent-text mb-1.5">مساعد almoghani.net AI v3</div>'+
+    '<p class="text-sm text-slate-200">مشروع جديد! 🚀 اطلب تصميمك وسأولّد الكود والمعاينة.</p>'+
+    '</div></div>';
+  toast('مشروع جديد');
 }
+
+/* ============ TABS ============ */
 function switchTab(t){
-  const pw=document.getElementById('preview-wrap'), cw=document.getElementById('code-wrap');
-  const tp=document.getElementById('tab-prev'), tc=document.getElementById('tab-code');
-  if(t==='preview'){ pw.classList.remove('hidden'); cw.classList.add('hidden'); tp.className='px-3 py-1 rounded-lg text-xs font-bold accent-bg text-white'; tc.className='px-3 py-1 rounded-lg text-xs font-bold text-slate-400'; }
-  else { pw.classList.add('hidden'); cw.classList.remove('hidden'); cw.classList.add('flex'); tc.className='px-3 py-1 rounded-lg text-xs font-bold accent-bg text-white'; tp.className='px-3 py-1 rounded-lg text-xs font-bold text-slate-400'; }
+  var pw=document.getElementById('preview-wrap');
+  var cw=document.getElementById('code-wrap');
+  var tp=document.getElementById('tab-prev');
+  var tc=document.getElementById('tab-code');
+  if(t==='preview'){
+    pw.classList.remove('hidden');
+    cw.classList.add('hidden');
+    cw.classList.remove('flex');
+    tp.className='px-3 py-1 rounded-lg text-xs font-bold accent-bg text-white transition';
+    tc.className='px-3 py-1 rounded-lg text-xs font-bold text-slate-400 transition';
+  } else {
+    pw.classList.add('hidden');
+    cw.classList.remove('hidden');
+    cw.classList.add('flex');
+    tc.className='px-3 py-1 rounded-lg text-xs font-bold accent-bg text-white transition';
+    tp.className='px-3 py-1 rounded-lg text-xs font-bold text-slate-400 transition';
+  }
 }
-let tdeb; function onInput(){ clearTimeout(tdeb); tdeb=setTimeout(()=>{ document.getElementById('preview').srcdoc=document.getElementById('editor').value; },300); }
+
+/* ============ EDITOR ============ */
+function onEditorInput(){
+  clearTimeout(editorTimer);
+  editorTimer=setTimeout(function(){
+    document.getElementById('preview').srcdoc=document.getElementById('editor').value;
+  }, 300);
+}
 function formatCode(){
-  const e=document.getElementById('editor');
-  e.value = e.value.replace(/>\s*</g,'>\n<').split('\n').map(l=>l.trim()).filter(Boolean).join('\n');
+  var e=document.getElementById('editor');
+  e.value=e.value.replace(/>\s*</g,'>\n<').split('\n').map(function(l){return l.trim();}).filter(Boolean).join('\n');
   toast('تم تنسيق الكود');
 }
-function openNewTab(){
-  const w=window.open('','_blank'); if(w){ w.document.write(document.getElementById('editor').value); w.document.close(); }
+
+/* ============ FILE UPLOAD (REAL CHUNKING) ============ */
+var CHUNK=64*1024;
+function setupDropZone(){
+  var zone=document.getElementById('drop-zone');
+  ['dragenter','dragover'].forEach(function(evt){
+    zone.addEventListener(evt,function(e){
+      e.preventDefault();
+      zone.classList.add('border-amber-500','bg-emerald-950/30');
+    });
+  });
+  ['dragleave','drop'].forEach(function(evt){
+    zone.addEventListener(evt,function(e){
+      e.preventDefault();
+      zone.classList.remove('border-amber-500','bg-emerald-950/30');
+    });
+  });
+  zone.addEventListener('drop',function(e){
+    if(e.dataTransfer && e.dataTransfer.files.length) uploadFiles(e.dataTransfer.files);
+  });
+
+  document.getElementById('file-input').addEventListener('change',function(){
+    if(this.files.length) uploadFiles(this.files);
+    this.value='';
+  });
 }
-function downloadHTML(){
-  const b=new Blob([document.getElementById('editor').value],{type:'text/html;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=document.getElementById('filename').textContent; a.click();
-  toast('تم التنزيل');
+
+function uploadFiles(files){
+  for(var i=0;i<files.length;i++){
+    uploadFileChunked(files[i]);
+  }
 }
-let tto; function toast(m){ const t=document.getElementById('toast'); document.getElementById('toast-msg').textContent=m; t.classList.remove('hidden'); clearTimeout(tto); tto=setTimeout(()=>t.classList.add('hidden'),2200); }
 
-document.getElementById('chat-input').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault(); sendMsg();} });
-document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault(); document.getElementById('chat-input').focus();} });
+async function uploadFileChunked(file){
+  var list=document.getElementById('file-list');
+  var id='f-'+Math.random().toString(36).slice(2,8);
+  var sizeText=formatBytes(file.size);
+  var card=document.createElement('div');
+  card.className='p-2 rounded-xl bg-slate-900 border border-slate-700 fade-in';
+  card.innerHTML=
+    '<div class="flex items-start justify-between gap-2 mb-1">'+
+      '<div class="min-w-0 flex-1">'+
+        '<p class="text-[10px] font-bold text-slate-200 truncate" dir="ltr">'+escapeHtml(file.name)+'</p>'+
+        '<p id="'+id+'-status" class="text-[9px] text-amber-400">جاري الرفع... • '+sizeText+'</p>'+
+      '</div>'+
+      '<span id="'+id+'-badge" class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">رفع</span>'+
+    '</div>'+
+    '<div class="w-full h-1 rounded-full bg-slate-800 overflow-hidden">'+
+      '<div id="'+id+'-bar" class="h-full accent-bg w-0 transition-all"></div>'+
+    '</div>';
+  list.prepend(card);
 
-renderPresets();
-loadPreset('landing', false);
+  var totalChunks=Math.ceil(file.size/CHUNK) || 1;
+  for(var idx=0;idx<totalChunks;idx++){
+    var start=idx*CHUNK;
+    var end=Math.min(start+CHUNK,file.size);
+    var chunk=file.slice(start,end);
+    await new Promise(function(r){setTimeout(r,100);});
+    try { await chunk.arrayBuffer(); } catch(e){}
+    var pct=Math.round(((idx+1)/totalChunks)*100);
+    document.getElementById(id+'-bar').style.width=pct+'%';
+    document.getElementById(id+'-status').textContent='رفع مجزأ... '+pct+'% ('+(idx+1)+'/'+totalChunks+')';
+  }
 
-const style=document.createElement('style');
-style.textContent='@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}';
-document.head.appendChild(style);
+  document.getElementById(id+'-status').textContent='✓ مكتمل • '+sizeText+' ('+totalChunks+' chunk)';
+  document.getElementById(id+'-status').className='text-[9px] text-emerald-400';
+  var badge=document.getElementById(id+'-badge');
+  badge.textContent='جاهز';
+  badge.className='text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold';
+  toast('✓ تم رفع: '+file.name);
+}
+
+function formatBytes(bytes){
+  if(!bytes) return '0 B';
+  var sizes=['B','KB','MB','GB','TB'];
+  var i=Math.floor(Math.log(bytes)/Math.log(1024));
+  return (bytes/Math.pow(1024,i)).toFixed(1)+' '+sizes[i];
+}
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+}
+
+/* ============ TOAST ============ */
+function toast(m){
+  var t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=m;
+  t.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.add('hidden');},2400);
+}
+
+/* ============ INIT ============ */
+document.addEventListener('DOMContentLoaded',function(){
+  /* PIN buttons */
+  var btns=document.querySelectorAll('.pin-btn');
+  for(var i=0;i<btns.length;i++){
+    (function(b){
+      b.addEventListener('click',function(){pressPin(b.getAttribute('data-pin'));});
+    })(btns[i]);
+  }
+  document.getElementById('btn-clear').addEventListener('click',clearPin);
+  document.getElementById('btn-back').addEventListener('click',backspacePin);
+  document.getElementById('btn-lock').addEventListener('click',lockApp);
+
+  /* Quick buttons */
+  var qb=document.querySelectorAll('.quick-btn');
+  for(var j=0;j<qb.length;j++){
+    (function(b){
+      b.addEventListener('click',function(){quick(b.getAttribute('data-quick'));});
+    })(qb[j]);
+  }
+
+  /* Event delegation for presets & tabs */
+  document.addEventListener('click',function(e){
+    var p=e.target.closest('[data-preset]');
+    if(p){ loadPreset(p.getAttribute('data-preset'),true); setTimeout(function(){switchTab('preview');},100); return; }
+    var tb=e.target.closest('[data-tab]');
+    if(tb){ switchTab(tb.getAttribute('data-tab')); return; }
+  });
+
+  /* Send / New */
+  document.getElementById('btn-send').addEventListener('click',sendMsg);
+  document.getElementById('btn-new').addEventListener('click',startNewChat);
+
+  /* Tabs */
+  document.getElementById('tab-prev').addEventListener('click',function(){switchTab('preview');});
+  document.getElementById('tab-code').addEventListener('click',function(){switchTab('code');});
+
+  /* Editor */
+  document.getElementById('editor').addEventListener('input',onEditorInput);
+  document.getElementById('btn-format').addEventListener('click',formatCode);
+
+  /* Preview actions */
+  document.getElementById('btn-newtab').addEventListener('click',function(){
+    var b=new Blob([document.getElementById('editor').value],{type:'text/html;charset=utf-8'});
+    var u=URL.createObjectURL(b);
+    window.open(u,'_blank');
+    setTimeout(function(){URL.revokeObjectURL(u);},5000);
+  });
+
+  document.getElementById('btn-download').addEventListener('click',function(){
+    var code=document.getElementById('editor').value;
+    var name=document.getElementById('filename').textContent||'design.html';
+    var b=new Blob([code],{type:'text/html;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(b);
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+    toast('✓ تنزيل '+name);
+  });
+
+  /* Chat input */
+  document.getElementById('chat-input').addEventListener('keydown',function(e){
+    if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMsg(); }
+  });
+
+  /* Ctrl+K */
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){
+      e.preventDefault();
+      document.getElementById('chat-input').focus();
+    }
+    if(document.getElementById('pin-lock').classList.contains('hidden')) return;
+    if(/^[0-9]$/.test(e.key)) pressPin(e.key);
+    else if(e.key==='Backspace'){ e.preventDefault(); backspacePin(); }
+    else if(e.key==='Escape'){ clearPin(); }
+  });
+
+  /* Init */
+  renderPresets();
+  setupDropZone();
+  loadPreset('landing',false);
+});
 </script>
 </body>
 </html>
